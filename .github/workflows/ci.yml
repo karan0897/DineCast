@@ -1,0 +1,53 @@
+name: DineCast CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  node-ci:
+    name: Backend & Frontend CI
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install workspace dependencies
+        run: npm install
+
+      - name: Typecheck backend and frontend
+        run: npm run typecheck
+
+      - name: Run backend API tests
+        run: npm run test:backend
+
+      - name: Build backend and frontend
+        run: npm run build
+
+  ml-ci:
+    name: ML Service CI
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies & train
+        run: |
+          cd ml-service
+          pip install -r requirements.txt
+          python -m app.train
+
+      - name: Run pytest
+        run: |
+          cd ml-service
+          pytest
