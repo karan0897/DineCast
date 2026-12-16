@@ -54,6 +54,14 @@ describe('DineCast Backend API Integration', () => {
     adminToken = adminLogin.body.token;
   });
 
+  it('sets Helmet default security headers', async () => {
+    const response = await request(app).get('/api/messes');
+
+    expect(response.headers['content-security-policy']).toContain("default-src 'self'");
+    expect(response.headers['x-content-type-options']).toBe('nosniff');
+    expect(response.headers['x-frame-options']).toBe('SAMEORIGIN');
+  });
+
   it('enforces RBAC: student cannot create menus or view admin audit logs', async () => {
     const resMenu = await request(app)
       .post('/api/menus')

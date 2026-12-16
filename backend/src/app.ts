@@ -1,6 +1,20 @@
 import cors from 'cors';
 import express, { type NextFunction, type Request, type Response } from 'express';
-import * as helmetModule from 'helmet';
+import {
+  contentSecurityPolicy,
+  crossOriginOpenerPolicy,
+  crossOriginResourcePolicy,
+  originAgentCluster,
+  referrerPolicy,
+  strictTransportSecurity,
+  xContentTypeOptions,
+  xDnsPrefetchControl,
+  xDownloadOptions,
+  xFrameOptions,
+  xPermittedCrossDomainPolicies,
+  xPoweredBy,
+  xXssProtection,
+} from 'helmet';
 import { env } from './config/env.js';
 import { getPool, type DbClient } from './db/pool.js';
 import { createAdminRouter } from './routes/adminRoutes.js';
@@ -15,7 +29,21 @@ import { mlClient, type MlClient } from './services/mlClient.js';
 export function createApp(db: DbClient, ml: MlClient = mlClient) {
   const app = express();
 
-  app.use(helmetModule.default());
+  app.use(
+    contentSecurityPolicy(),
+    crossOriginOpenerPolicy(),
+    crossOriginResourcePolicy(),
+    originAgentCluster(),
+    referrerPolicy(),
+    strictTransportSecurity(),
+    xContentTypeOptions(),
+    xDnsPrefetchControl(),
+    xDownloadOptions(),
+    xFrameOptions(),
+    xPermittedCrossDomainPolicies(),
+    xPoweredBy(),
+    xXssProtection()
+  );
   app.use(
     cors({
       origin: env.corsOrigin.split(',').map((o) => o.trim()),
