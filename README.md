@@ -34,6 +34,20 @@ docker compose up --build
 
 ---
 
+## Deploying the Backend to Vercel
+
+Import the repository as a Vercel project and set its **Root Directory** to `backend`. Vercel uses the default Express app exported from `src/app.ts`. Add these environment variables in the Vercel project settings:
+
+- `DATABASE_URL`: production PostgreSQL connection string
+- `JWT_SECRET`: a strong, unique secret (at least 32 characters)
+- `NODE_ENV`: `production`
+- `CORS_ORIGIN`: exact deployed frontend origin, including `https://`
+- `GMAIL_USER` and `GMAIL_APP_PASSWORD`: only if registration email verification is enabled
+
+Apply the database schema to the production database with `npm run db:migrate` from `backend/` before sending traffic. Run `npm run db:seed` only if you intend to create the demo accounts; change or remove their default passwords before making the deployment public. Keep production credentials in Vercel environment variables, not in `.env` or Git.
+
+---
+
 ## Local Development Setup (Layer by Layer)
 
 ### 1. Environment & PostgreSQL

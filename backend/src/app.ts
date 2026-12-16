@@ -2,7 +2,7 @@ import cors from 'cors';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import helmet from 'helmet';
 import { env } from './config/env.js';
-import type { DbClient } from './db/pool.js';
+import { getPool, type DbClient } from './db/pool.js';
 import { createAdminRouter } from './routes/adminRoutes.js';
 import { createAnalyticsRouter } from './routes/analyticsRoutes.js';
 import { createAuthRouter } from './routes/authRoutes.js';
@@ -43,3 +43,5 @@ export function createApp(db: DbClient, ml: MlClient = mlClient) {
 
   return app;
 }
+
+export default createApp(getPool());
