@@ -1,6 +1,6 @@
 import cors from 'cors';
 import express, { type NextFunction, type Request, type Response } from 'express';
-import helmet from 'helmet';
+import * as helmetModule from 'helmet';
 import { env } from './config/env.js';
 import { getPool, type DbClient } from './db/pool.js';
 import { createAdminRouter } from './routes/adminRoutes.js';
@@ -15,7 +15,7 @@ import { mlClient, type MlClient } from './services/mlClient.js';
 export function createApp(db: DbClient, ml: MlClient = mlClient) {
   const app = express();
 
-  app.use(helmet());
+  app.use(helmetModule.default());
   app.use(
     cors({
       origin: env.corsOrigin.split(',').map((o) => o.trim()),
